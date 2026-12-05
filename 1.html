@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WanderWorld - Travel Agency</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #087e8b;
+    --secondary: #ff9f1c;
+    --dark: #222;
+    --light: #f0f9fa;
+    --white: #fff;
+}
+
+body {
+    color: var(--dark);
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title p {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+
+/* HEADER AND NAVIGATION */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #00000012;
+    padding: 17px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: var(--primary);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #055b65;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+
+    background:
+    linear-gradient(90deg, #000000a8, #00000020),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600")
+    center/cover;
+
+    color: white;
+    animation: fadeIn 1s ease;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content .tagline {
+    color: #ffd166;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin: 18px 0;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #e58b08;
+    transform: translateY(-3px);
+}
+
+
+/* SEARCH / TRAVEL FORM */
+
+.search-box {
+    max-width: 1000px;
+    margin: -35px auto 0;
+    position: relative;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 20px #00000018;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.search-box button {
+    border: none;
+    cursor: pointer;
+}
+
+
+/* DESTINATIONS */
+
+.destinations {
+    background: var(--light);
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #00000018;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.destination-info {
+    padding: 20px;
+}
+
+.destination-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.destination-info p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.7;
+}
+
+.destination-info .price {
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+
+/* TOUR PACKAGES */
+
+.packages {
+    background: white;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.package-card {
+    border: 1px solid #eee;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px #00000015;
+}
+
+.package-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.package-info {
+    padding: 20px;
+}
+
+.package-info h3 {
+    margin-bottom: 10px;
+}
+
+.package-info p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.package-info h4 {
+    color: var(--primary);
+    font-size: 19px;
+    margin: 15px 0;
+}
+
+.package-btn {
+    display: block;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.package-btn:hover {
+    background: #055b65;
+}
+
+
+/* WHY CHOOSE US */
+
+.why-us {
+    background: var(--light);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    background: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.why-card:hover {
+    transform: translateY(-6px);
+}
+
+.why-card .emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.why-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* SPECIAL OFFERS */
+
+.offers {
+    background:
+    linear-gradient(#087e8bdf, #087e8bdf),
+    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1400")
+    center/cover;
+    text-align: center;
+    color: white;
+}
+
+.offers h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.offers p {
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+
+/* CUSTOMER REVIEWS */
+
+.reviews {
+    background: white;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.review-card {
+    background: var(--light);
+    padding: 28px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.review-card .emoji {
+    font-size: 35px;
+}
+
+.review-card h3 {
+    margin: 10px 0;
+}
+
+.review-card .stars {
+    color: #f5a623;
+    margin-bottom: 12px;
+}
+
+.review-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+}
+
+
+/* BOOKING FORM */
+
+.booking {
+    background: var(--light);
+}
+
+.booking-form {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #00000012;
+}
+
+.booking-form label {
+    display: block;
+    font-weight: 500;
+    margin: 12px 0 6px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 4px #087e8b55;
+}
+
+.booking-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.booking-form button {
+    margin-top: 20px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+
+/* CONTACT SECTION */
+
+.contact {
+    text-align: center;
+    background: white;
+}
+
+.contact p {
+    color: #666;
+    line-height: 2;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #202d35;
+    color: white;
+    padding: 40px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    color: #40c4cf;
+    font-size: 28px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.footer-links a:hover {
+    color: #40c4cf;
+}
+
+.copyright {
+    border-top: 1px solid #52616b;
+    padding-top: 18px;
+}
+
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1024px) {
+
+    .destination-grid,
+    .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .search-box {
+        margin: 20px 5%;
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .destination-grid,
+    .package-grid,
+    .why-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+    }
+
+    .offers h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .booking-form {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">Wander<span>World.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#booking" class="nav-btn">Book Now</a>
+
+    </nav>
+</header>
+
+
+<main id="main-content">
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tagline">DISCOVER THE WORLD WITH US</p>
+
+        <h1>Explore Beautiful Places Around The World</h1>
+
+        <p>
+            Make unforgettable memories with WanderWorld.
+            Discover amazing destinations, exciting adventures
+            and affordable holiday packages.
+        </p>
+
+        <a href="#destinations" class="main-btn">
+            Explore Destinations
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+
+<div class="search-box">
+
+    <input type="text" placeholder="Where do you want to go?">
+
+    <input type="date" aria-label="Travel date">
+
+    <input type="number" min="1" placeholder="Number of travellers">
+
+    <a href="#destinations" class="main-btn">Explore</a>
+
+</div>
+
+
+<!-- DESTINATIONS -->
+
+<section class="destinations" id="destinations">
+
+    <div class="section-title">
+        <p>POPULAR PLACES</p>
+        <h2>Explore Our <span>Destinations</span></h2>
+    </div>
+
+    <div class="destination-grid">
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700"
+                 alt="Beautiful island in Bali">
+
+            <div class="destination-info">
+                <h3>🌴 Bali, Indonesia</h3>
+
+                <p>
+                    Enjoy beautiful beaches, tropical forests
+                    and unforgettable island adventures.
+                </p>
+
+                <p class="price">Starting at ₹24,999</p>
+            </div>
+
+        </article>
+
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700"
+                 alt="Eiffel Tower in Paris">
+
+            <div class="destination-info">
+                <h3>🗼 Paris, France</h3>
+
+                <p>
+                    Experience romantic streets, famous landmarks
+                    and beautiful architecture.
+                </p>
+
+                <p class="price">Starting at ₹49,999</p>
+            </div>
+
+        </article>
+
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700"
+                 alt="New York city skyline">
+
+            <div class="destination-info">
+                <h3>🌆 New York, USA</h3>
+
+                <p>
+                    Explore the city lights, shopping streets
+                    and famous attractions.
+                </p>
+
+                <p class="price">Starting at ₹59,999</p>
+            </div>
+
+        </article>
+
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=700"
+                 alt="Jaipur palace">
+
+            <div class="destination-info">
+                <h3>🏰 Jaipur, India</h3>
+
+                <p>
+                    Discover royal palaces, colourful markets
+                    and rich Indian culture.
+                </p>
+
+                <p class="price">Starting at ₹9,999</p>
+            </div>
+
+        </article>
+
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700"
+                 alt="Maldives beach resort">
+
+            <div class="destination-info">
+                <h3>🏝️ Maldives</h3>
+
+                <p>
+                    Relax in beautiful beach resorts and
+                    enjoy crystal-clear waters.
+                </p>
+
+                <p class="price">Starting at ₹34,999</p>
+            </div>
+
+        </article>
+
+
+        <article class="destination-card">
+
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700"
+                 alt="Beautiful mountain landscape">
+
+            <div class="destination-info">
+                <h3>🏔️ Switzerland</h3>
+
+                <p>
+                    Experience peaceful mountains, snowy
+                    landscapes and scenic train journeys.
+                </p>
+
+                <p class="price">Starting at ₹69,999</p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- TOUR PACKAGES -->
+
+<section class="packages" id="packages">
+
+    <div class="section-title">
+        <p>CHOOSE YOUR TRIP</p>
+        <h2>Our Tour <span>Packages</span></h2>
+    </div>
+
+    <div class="package-grid">
+
+        <article class="package-card">
+
+            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=700"
+                 alt="Mountain travel adventure">
+
+            <div class="package-info">
+                <h3>Adventure Package</h3>
+
+                <p>
+                    5 Days / 4 Nights<br>
+                    Sightseeing, adventure activities
+                    and hotel accommodation.
+                </p>
+
+                <h4>₹19,999 / Person</h4>
+
+                <a href="#booking" class="package-btn">Book Package</a>
+            </div>
+
+        </article>
+
+
+        <article class="package-card">
+
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700"
+                 alt="Beautiful lake and mountain vacation">
+
+            <div class="package-info">
+                <h3>Family Holiday</h3>
+
+                <p>
+                    6 Days / 5 Nights<br>
+                    Family sightseeing, comfortable
+                    hotels and guided tours.
+                </p>
+
+                <h4>₹29,999 / Person</h4>
+
+                <a href="#booking" class="package-btn">Book Package</a>
+            </div>
+
+        </article>
+
+
+        <article class="package-card">
+
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700"
+                 alt="Beautiful tropical beach">
+
+            <div class="package-info">
+                <h3>Beach Vacation</h3>
+
+                <p>
+                    4 Days / 3 Nights<br>
+                    Beach activities, relaxing stays
+                    and island sightseeing.
+                </p>
+
+                <h4>₹22,999 / Person</h4>
+
+                <a href="#booking" class="package-btn">Book Package</a>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us">
+
+    <div class="section-title">
+        <p>OUR ADVANTAGES</p>
+        <h2>Why Choose <span>WanderWorld?</span></h2>
+    </div>
+
+    <div class="why-grid">
+
+        <article class="why-card">
+            <div class="emoji">💰</div>
+            <h3>Affordable Prices</h3>
+            <p>Enjoy amazing trips at budget-friendly prices.</p>
+        </article>
+
+        <article class="why-card">
+            <div class="emoji">🌍</div>
+            <h3>Best Destinations</h3>
+            <p>Explore beautiful places around the world.</p>
+        </article>
+
+        <article class="why-card">
+            <div class="emoji">🤝</div>
+            <h3>Expert Guides</h3>
+            <p>Travel confidently with experienced guides.</p>
+        </article>
+
+        <article class="why-card">
+            <div class="emoji">📞</div>
+            <h3>24/7 Support</h3>
+            <p>We are here to help throughout your journey.</p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- SPECIAL OFFERS -->
+
+<section class="offers" id="offers">
+
+    <h2>Special Travel Offer!</h2>
+
+    <p>
+        Get up to 25% OFF on selected holiday packages.
+        Plan your next adventure today!
+    </p>
+
+    <a href="#booking" class="main-btn">Grab The Offer</a>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="reviews">
+
+    <div class="section-title">
+        <p>TRAVELLER EXPERIENCES</p>
+        <h2>What Our <span>Customers Say</span></h2>
+    </div>
+
+    <div class="review-grid">
+
+        <article class="review-card">
+            <div class="emoji">👩</div>
+            <h3>Priya Sharma</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+                "My Bali trip was amazing! The hotels,
+                arrangements and travel experience were excellent."
+            </p>
+        </article>
+
+        <article class="review-card">
+            <div class="emoji">👨</div>
+            <h3>Rahul Mehta</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+                "Very affordable packages and wonderful
+                destinations. I highly recommend WanderWorld."
+            </p>
+        </article>
+
+        <article class="review-card">
+            <div class="emoji">👩</div>
+            <h3>Ananya Verma</h3>
+            <div class="stars">★★★★★</div>
+            <p>
+                "The booking experience was simple and
+                the trip was full of beautiful memories."
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING FORM -->
+
+<section class="booking" id="booking">
+
+    <div class="section-title">
+        <p>PLAN YOUR JOURNEY</p>
+        <h2>Book Your <span>Trip</span></h2>
+    </div>
+
+    <form class="booking-form">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name"
+               placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter your email" required>
+
+        <label for="destination">Choose Destination</label>
+        <select id="destination" required>
+            <option value="">Select destination</option>
+            <option>Bali</option>
+            <option>Paris</option>
+            <option>New York</option>
+            <option>Jaipur</option>
+            <option>Maldives</option>
+            <option>Switzerland</option>
+        </select>
+
+        <label for="date">Travel Date</label>
+        <input type="date" id="date" required>
+
+        <label for="people">Number of Travellers</label>
+        <input type="number" id="people"
+               min="1" placeholder="Enter number of travellers" required>
+
+        <label for="message">Additional Message</label>
+        <textarea id="message"
+                  placeholder="Tell us about your travel plans"></textarea>
+
+        <button type="submit" class="main-btn">
+            Submit Booking Request
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <p>GET IN TOUCH</p>
+        <h2>Contact <span>Us</span></h2>
+    </div>
+
+    <p>📧 Email: info@wanderworld.com</p>
+    <p>📞 Phone: +91 98765 43210</p>
+    <p>📍 Location: New Delhi, India</p>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>WanderWorld</h2>
+
+    <p>Explore More. Travel More. Live More.</p>
+
+    <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <p class="copyright">
+        © 2026 WanderWorld. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
